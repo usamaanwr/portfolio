@@ -1,225 +1,219 @@
 
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import {
-  FaHome,
-  FaUser,
-  FaGraduationCap,
-  FaCode,
-  FaFolder,
-  FaEllipsisH,
-  FaEnvelope,
-  FaBriefcase,
-} from 'react-icons/fa';
+import { useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { FiMenu, FiX, FiArrowUpRight } from "react-icons/fi";
 
-const mobileLinks = [
-  { name: 'Home', href: '#home', icon: FaHome },
-  { name: 'About', href: '#about', icon: FaUser },
-  { name: 'Education', href: '#education', icon: FaGraduationCap },
-  { name: 'Projects', href: '#projects', icon: FaFolder },
+const navLinks = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+  { name: "My Work", path: "/work" },
+  { name: "Services", path: "/services" },
+  { name: "Contact", path: "/contact" },
 ];
 
-const moreLinks = [
-  { name: 'Skills', href: '#skills', icon: FaCode },
-  { name: 'Services', href: '#services', icon: FaBriefcase },
-  { name: 'Contact', href: '#contact', icon: FaEnvelope },
-];
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-function Navbar() {
-  const [active, setActive] = useState('home');
+  const location = useLocation();
 
-  // Detect active section while scrolling
+  // Navbar background changes when user scrolls
   useEffect(() => {
-    const sectionIds = [
-      'home',
-      'about',
-      'education',
-      'skills',
-      'projects',
-      'services',
-      'contact',
-    ];
-
     const handleScroll = () => {
-      const position = window.scrollY + window.innerHeight * 0.35;
-
-      let currentSection = 'home';
-
-      sectionIds.forEach((id) => {
-        const section = document.getElementById(id);
-
-        if (section && section.offsetTop <= position) {
-          currentSection = id;
-        }
-      });
-
-      setActive(currentSection);
+      setScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
     handleScroll();
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
-  const isMoreActive = moreLinks.some(
-    (item) => item.href.slice(1) === active
-  );
+  // Close mobile menu when route changes
+  useEffect(() => {
+    setMenuOpen(false );
+  }, [location.pathname]);
+
+  // Escape key and desktop resize handling
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [menuOpen]);
 
   return (
-    <>
-      {/* Desktop Navbar */}
-      <div className="sticky top-0 z-50 hidden lg:block bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/5">
-        <div className="navbar max-w-6xl mx-auto px-6">
+    <header
+      className={`sticky top-0 z-[100] w-full border-b border-[#2D342F] transition-colors duration-300 ${
+        scrolled || menuOpen
+          ? "bg-[#0B0D0C]/95 backdrop-blur-xl"
+          : "bg-[#0B0D0C]"
+      }`}
+    >
+      <div className="mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between gap-5 px-5 sm:px-8 lg:h-[76px] lg:px-12">
+        {/* Brand */}
+        <NavLink
+          to="/"
+          onClick={() => setMenuOpen(false)}
+          className="flex shrink-0 items-center font-tech text-[21px] font-semibold tracking-[-0.06em] text-[#F2F3EE]"
+        >
+          OSAMA
+          <span className="text-[#B8ED55]">.</span>
+        </NavLink>
 
-          <div className="navbar-start">
-            <a
-              href="#home"
-              className="btn btn-ghost text-xl font-bold tracking-tighter text-white"
+        {/* Desktop navigation */}
+        <nav
+          aria-label="Desktop navigation"
+          className="hidden items-center gap-5 lg:flex xl:gap-8"
+        >
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.path}
+              to={link.path}
+              end={link.path === "/"}
+              className={({ isActive }) =>
+                `group relative flex h-[76px] items-center font-tech text-[11px] transition-colors ${
+                  isActive
+                    ? "text-[#F2F3EE]"
+                    : "text-[#9CA59E] hover:text-white"
+                }`
+              }
             >
-              OSAMA<span className="text-blue-500">.</span>
-            </a>
-          </div>
+              {({ isActive }) => (
+                <>
+                  {link.name}
 
-          <div className="navbar-center">
-            <ul className="menu menu-horizontal px-1 font-medium gap-2 text-slate-400">
-              <li><a href="#home" className="hover:text-white transition">Home</a></li>
-              <li><a href="#about" className="hover:text-white transition">About</a></li>
-              <li><a href="#education" className="hover:text-white transition">Education</a></li>
-              <li><a href="#skills" className="hover:text-white transition">Skills</a></li>
-              <li><a href="#projects" className="hover:text-white transition">Projects</a></li>
-              <li><a href="#services" className="hover:text-white transition">Services</a></li>
-            </ul>
-          </div>
+                  <span
+                    className={`absolute bottom-0 left-0 h-[2px] bg-[#B8ED55] transition-all duration-300 ${
+                      isActive
+                        ? "w-full"
+                        : "w-0 group-hover:w-full"
+                    }`}
+                  />
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
 
-          <div className="navbar-end">
-            <a
-              href="#contact"
-              className="btn bg-white hover:bg-slate-200 text-black border-none rounded-full px-8 font-bold transition-all shadow-lg shadow-white/5"
-            >
-              Let's Talk
-            </a>
-          </div>
+        {/* Desktop CTA */}
+        <NavLink
+          to="/contact"
+          className="hidden shrink-0 items-center gap-3 bg-[#B8ED55] px-5 py-3 font-tech text-[11px] font-semibold text-[#0B0D0C] transition-colors hover:bg-[#D4FF82] lg:inline-flex"
+        >
+          LET'S TALK
+          <FiArrowUpRight size={16} />
+        </NavLink>
 
+        {/* Mobile controls */}
+        <div className="flex items-center gap-3 lg:hidden">
+          <NavLink
+            to="/contact"
+            onClick={() => setMenuOpen(false)}
+            className="inline-flex min-h-10 items-center gap-2 bg-[#B8ED55] px-3 py-2 font-tech text-[10px] font-semibold text-[#0B0D0C] transition-colors hover:bg-[#D4FF82] sm:px-4"
+          >
+            LET'S TALK
+            <FiArrowUpRight size={14} />
+          </NavLink>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            className={`flex h-10 w-10 cursor-pointer items-center justify-center border transition-colors ${
+              menuOpen
+                ? "border-[#B8ED55] bg-[#B8ED55] text-[#0B0D0C]"
+                : "border-[#394339] bg-[#151816] text-[#F2F3EE] hover:border-[#B8ED55]"
+            }`}
+          >
+            {menuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Top Header */}
-      <header className="lg:hidden sticky top-0 z-50 bg-[#0a0a0a]/85 backdrop-blur-xl border-b border-white/5 px-5 py-4">
-        <a
-          href="#home"
-          onClick={() => setActive('home')}
-          className="text-xl font-bold tracking-tighter text-white"
-        >
-          OSAMA<span className="text-blue-500">.</span>
-        </a>
-
-        <a
-          href="#contact"
-          className="float-right text-xs font-semibold bg-white text-black px-4 py-2 rounded-full hover:bg-blue-500 hover:text-white transition-all duration-300"
-        >
-          Let's Talk
-        </a>
-      </header>
-
-      {/* Mobile Bottom Navigation */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-[100] bg-[#101014]/90 backdrop-blur-2xl border-t border-white/10 px-2 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(0,0,0,0.25)]">
-
-        <div className="flex items-center justify-around max-w-lg mx-auto">
-
-          {mobileLinks.map((item) => {
-            const Icon = item.icon;
-            const isActive = active === item.href.slice(1);
-
-            return (
-              <motion.a
-                key={item.name}
-                href={item.href}
-                onClick={() => setActive(item.href.slice(1))}
-                whileTap={{ scale: 0.9 }}
-                className={`relative flex flex-col items-center justify-center gap-1 min-w-0 flex-1 py-2 rounded-xl transition-colors duration-300 ${isActive ? 'text-blue-400' : 'text-slate-400 hover:text-white'
-                  }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="active-mobile-tab"
-                    className="absolute inset-0 rounded-xl bg-blue-500/10 border border-blue-400/10"
-                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                  />
-                )}
-
-                <motion.span
-                  className="relative z-10 text-lg"
-                  animate={{ y: isActive ? -2 : 0 }}
-                  transition={{ type: 'spring', stiffness: 300 }}
-                >
-                  <Icon />
-                </motion.span>
-
-                <span className="relative z-10 text-[10px] font-semibold">
-                  {item.name}
-                </span>
-              </motion.a>
-            );
-          })}
-
-          {/* More Menu */}
-          <div className="dropdown dropdown-top dropdown-end flex-1">
-
-            <motion.div
-              tabIndex={0}
-              role="button"
-              whileTap={{ scale: 0.9 }}
-              className={`relative flex flex-col items-center justify-center gap-1 py-2 rounded-xl cursor-pointer transition-colors duration-300 ${isMoreActive ? 'text-blue-400' : 'text-slate-400 hover:text-white'
-                }`}
-            >
-              {isMoreActive && (
-                <span className="absolute inset-0 rounded-xl bg-blue-500/10 border border-blue-400/10" />
-              )}
-
-              <motion.span
-                className="relative z-10 text-lg"
-                animate={{ rotate: isMoreActive ? 90 : 0 }}
-              >
-                <FaEllipsisH />
-              </motion.span>
-
-              <span className="relative z-10 text-[10px] font-semibold">
-                More
-              </span>
-            </motion.div>
-
-            <ul
-              tabIndex={0}
-              className="dropdown-content menu mb-4 w-48 rounded-2xl bg-[#18181d]/95 backdrop-blur-2xl border border-white/10 p-2 shadow-2xl text-slate-300"
-            >
-              {moreLinks.map((item) => {
-                const Icon = item.icon;
-                const isActive = active === item.href.slice(1);
+      {/* Mobile navigation */}
+      <AnimatePresence initial={false}>
+        {menuOpen && (
+          <motion.nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-t border-[#2D342F] bg-[#0B0D0C] lg:hidden"
+          >
+            <div className="mx-auto max-w-7xl px-5 py-3 sm:px-8">
+              {navLinks.map((link, index) => {
+                const isActive =
+                  link.path === "/"
+                    ? location.pathname === "/"
+                    : location.pathname === link.path ||
+                      location.pathname.startsWith(`${link.path}/`);
 
                 return (
-                  <li key={item.name}>
-                    <a
-                      href={item.href}
-                      onClick={() => setActive(item.href.slice(1))}
-                      className={`flex items-center gap-3 py-3 rounded-xl transition-colors ${isActive
-                          ? 'bg-blue-500/10 text-blue-400'
-                          : 'hover:bg-white/5 hover:text-white'
-                        }`}
-                    >
-                      <Icon className="text-blue-400" />
-                      <span className="font-medium">{item.name}</span>
-                    </a>
-                  </li>
+                  <NavLink
+                    key={link.path}
+                    to={link.path}
+                    onClick={() => setMenuOpen(false)}
+                    className={`flex min-h-[54px] items-center justify-between gap-4 border-b border-[#2D342F] py-3 font-tech text-[13px] transition-colors ${
+                      isActive
+                        ? "text-[#B8ED55]"
+                        : "text-[#C5CEC1] hover:text-[#B8ED55]"
+                    }`}
+                  >
+                    <span className="flex items-center gap-4">
+                      <span className="text-[10px] text-[#73816F]">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+
+                      {link.name}
+                    </span>
+
+                    <FiArrowUpRight
+                      size={15}
+                      className={
+                        isActive
+                          ? "text-[#B8ED55]"
+                          : "text-[#73816F]"
+                      }
+                    />
+                  </NavLink>
                 );
               })}
-            </ul>
 
-          </div>
-        </div>
-      </nav>
-    </>
+              <p className="py-5 font-tech text-[10px] uppercase tracking-[0.13em] text-[#718075]">
+                MUHAMMAD OSAMA / PORTFOLIO
+              </p>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }
-
-export default Navbar;
