@@ -1,168 +1,361 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { FaCode, FaServer, FaDatabase, FaLayerGroup, FaWhatsapp, FaCheckCircle } from 'react-icons/fa';
 
-// Configurable Business WhatsApp Number
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  FaCode,
+  FaServer,
+  FaDatabase,
+  FaLayerGroup,
+  FaWhatsapp,
+  FaCheck,
+  FaArrowUpRightFromSquare,
+} from "react-icons/fa6";
+
 const WHATSAPP_NUMBER = "923463527828";
 
 const servicesData = [
   {
-    id: 'web-dev',
-    icon: <FaCode className="text-3xl text-blue-500" />,
+    id: "web-dev",
+    number: "01",
+    icon: FaCode,
     title: "Full-Stack Web Apps",
-    tagline: "React / Next.js + Node.js",
-    description: "Custom web applications built for speed, security, and scalability. From admin dashboards to complex SaaS interfaces.",
-    features: ["Custom UI/UX Architecture", "REST API Integration", "Database Design"]
+    tagline: "REACT / NEXT.JS / NODE.JS",
+    description:
+      "Custom web applications with responsive interfaces, secure APIs, and database integrations. From business platforms to MVPs and SaaS products.",
+    features: [
+      "Custom UI/UX",
+      "REST API Integration",
+      "Database Design",
+    ],
   },
   {
-    id: 'admin-tools',
-    icon: <FaServer className="text-3xl text-purple-500" />,
+    id: "admin-tools",
+    number: "02",
+    icon: FaServer,
     title: "Internal Tools & Dashboards",
-    tagline: "Operations & Management",
-    description: "Custom management systems to track inventory, manage user roles, and streamline internal business workflows.",
-    features: ["Real-time Data Sync", "Role-based Access (RBAC)", "Custom Workflows"]
+    tagline: "BUSINESS OPERATIONS",
+    description:
+      "Management dashboards and internal systems for handling records, user roles, data visibility, and everyday business workflows.",
+    features: [
+      "Admin Dashboards",
+      "Role-Based Access",
+      "Custom Workflows",
+    ],
   },
   {
-    id: 'backend-api',
-    icon: <FaDatabase className="text-3xl text-cyan-500" />,
-    title: "Backend & Database Architecture",
-    tagline: "Node / Express / Supabase / MongoDB",
-    description: "Robust REST APIs, secure user authentication systems, optimized database schemas, and clean server logic.",
-    features: ["JWT / OAuth Auth", "Scalable Schemas", "Optimized DB Queries"]
+    id: "backend-api",
+    number: "03",
+    icon: FaDatabase,
+    title: "Backend & Database Development",
+    tagline: "NODE.JS / EXPRESS / DATABASES",
+    description:
+      "Backend APIs, authentication flows, database schemas, and server-side functionality designed around application requirements.",
+    features: [
+      "JWT Authentication",
+      "Database Modeling",
+      "API Development",
+    ],
   },
   {
-    id: 'ui-frontend',
-    icon: <FaLayerGroup className="text-3xl text-emerald-500" />,
-    title: "Modern Frontend Systems",
-    tagline: "Next.js + Tailwind CSS",
-    description: "Translating complex product requirements or UI design into responsive, performant, and clean frontend components.",
-    features: ["Mobile-first Responsive", "Clean Code Standards", "Interactive UI States"]
-  }
+    id: "ui-frontend",
+    number: "04",
+    icon: FaLayerGroup,
+    title: "Modern Frontend Development",
+    tagline: "REACT / NEXT.JS / TAILWIND",
+    description:
+      "Responsive websites and interactive web interfaces built from product requirements or existing designs.",
+    features: [
+      "Responsive Layouts",
+      "Reusable Components",
+      "Interactive Interfaces",
+    ],
+  },
+];
+
+const scopeOptions = [
+  "MVP / Basic Scope",
+  "Full-Scale Web App",
+  "Custom / Enterprise",
 ];
 
 const Services = () => {
-  const [selectedService, setSelectedService] = useState(servicesData[0]);
-  const [scope, setScope] = useState('MVP / Basic Scope');
+  const [selectedServiceId, setSelectedServiceId] =
+    useState("web-dev");
+
+  const [scope, setScope] =
+    useState("MVP / Basic Scope");
+
+  const selectedService =
+    servicesData.find(
+      (service) => service.id === selectedServiceId
+    ) || servicesData[0];
 
   const handleWhatsAppOrder = () => {
-    const text = `Hi Osama! I checked your portfolio website and I am interested in discussing: *${selectedService.title}*.\nTarget Scope: *${scope}*.\nLet's connect regarding project requirements.`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+    const message =
+      `Hi Osama, I visited your portfolio and would like to discuss a project.\n\n` +
+      `Service: ${selectedService.title}\n` +
+      `Estimated Scope: ${scope}\n\n` +
+      `Can we discuss the requirements and next steps?`;
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      message
+    )}`;
+
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <section id="services" className="py-24 bg-[#0a0a0a] text-white px-6 lg:px-20 border-t border-slate-800/60 relative overflow-hidden">
-      
-      {/* Background Glow Effects */}
-      <div className="absolute top-1/4 left-0 w-72 h-72 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-10 right-0 w-80 h-80 bg-purple-600/10 rounded-full blur-[120px] pointer-events-none" />
+    <section
+      id="services"
+      className="relative border-t border-[#2D342F] bg-[#0B0D0C] px-6 py-20 text-[#F2F3EE] sm:px-10 lg:px-16 lg:py-28"
+    >
+      <div className="mx-auto max-w-7xl">
+        {/* Section identifier */}
+        <div className="mb-12 flex items-center gap-3">
+          <span className="font-tech text-xs text-[#B8ED55]">
+            // 06
+          </span>
 
-      <div className="max-w-6xl mx-auto z-10 relative">
+          <span className="font-tech text-[11px] uppercase tracking-[0.15em] text-[#9CA59E]">
+            WHAT I CAN BUILD
+          </span>
 
-        {/* Section Heading */}
-        <div className="text-center mb-16">
-          <p className="text-blue-500 font-mono tracking-[0.2em] mb-3 text-sm uppercase">Engineering Capabilities</p>
-          <h2 className="text-4xl lg:text-5xl font-extrabold text-white">
-            Services <span>& Solutions</span>
-          </h2>
-          <p className="text-slate-400 text-sm mt-3 max-w-md mx-auto">
-            Select a service area below to initiate a direct technical or business discussion.
+          <span className="ml-3 h-px w-14 bg-[#2D342F]" />
+        </div>
+
+        {/* Heading */}
+        <div className="mb-14 grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="font-tech text-[clamp(2.3rem,4.5vw,4rem)] font-medium leading-[1.15] tracking-[-0.055em]"
+          >
+            Services
+            <br />
+            <span className="text-[#B8ED55]">
+              & Solutions.
+            </span>
+          </motion.h2>
+
+          <p className="max-w-[530px] self-end text-[15px] leading-8 text-[#9CA59E]">
+            From responsive business websites to full-stack
+            applications and internal tools. Select a service
+            and share an estimated project scope to start
+            a direct conversation.
           </p>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          {servicesData.map((service) => {
-            const isSelected = selectedService.id === service.id;
+        {/* Selectable service rows */}
+        <div className="grid gap-4 md:grid-cols-2">
+          {servicesData.map((service, index) => {
+            const Icon = service.icon;
+            const isSelected =
+              selectedServiceId === service.id;
+
             return (
-              <motion.div
+              <motion.button
                 key={service.id}
-                onClick={() => setSelectedService(service)}
-                whileHover={{ y: -4 }}
-                className={`cursor-pointer p-6 rounded-2xl border transition-all duration-300 relative ${
-                  isSelected
-                    ? 'bg-[#141824] border-blue-500 shadow-[0_0_25px_rgba(59,130,246,0.2)]'
-                    : 'bg-[#121212] border-slate-800/80 hover:border-slate-700'
-                }`}
+                type="button"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.07,
+                }}
+                onClick={() =>
+                  setSelectedServiceId(service.id)
+                }
+                aria-pressed={isSelected}
+                className={`
+                  group relative flex min-h-[285px]
+                  cursor-pointer flex-col items-start
+                  border p-6 text-left
+                  transition-colors duration-300
+                  sm:p-8
+                  ${
+                    isSelected
+                      ? "border-[#B8ED55] bg-[#1A2018]"
+                      : "border-[#2D342F] bg-[#151816]/50 hover:border-[#748B59]"
+                  }
+                `}
               >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="p-3 bg-[#0a0a0a] rounded-xl border border-slate-800">
-                    {service.icon}
+                {/* Top row */}
+                <div className="mb-7 flex w-full items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <span className="font-tech text-[11px] text-[#B8ED55]">
+                      / {service.number}
+                    </span>
+
+                    <span className="h-px w-8 bg-[#3B453C]" />
+
+                    <Icon
+                      aria-hidden="true"
+                      className="text-[18px] text-[#CBD5C6]"
+                    />
                   </div>
-                  {isSelected && (
-                    <span className="flex items-center gap-1.5 text-xs bg-blue-500/20 text-blue-400 border border-blue-500/30 px-3 py-1 rounded-full font-mono">
-                      <FaCheckCircle className="text-xs" /> Selected
+
+                  {isSelected ? (
+                    <span className="flex items-center gap-2 font-tech text-[10px] tracking-[0.08em] text-[#B8ED55]">
+                      <FaCheck aria-hidden="true" />
+                      SELECTED
+                    </span>
+                  ) : (
+                    <span className="font-tech text-[10px] tracking-[0.08em] text-[#849184]">
+                      SELECT ↗
                     </span>
                   )}
                 </div>
 
-                <h3 className="text-xl font-bold text-white mb-1">{service.title}</h3>
-                <p className="text-xs font-mono text-slate-500 mb-3">{service.tagline}</p>
-                <p className="text-slate-400 text-sm leading-relaxed mb-4">{service.description}</p>
+                {/* Content */}
+                <h3 className="font-tech text-[19px] font-medium leading-7 tracking-[-0.03em] text-[#F2F3EE] sm:text-[21px]">
+                  {service.title}
+                </h3>
 
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-800/60">
-                  {service.features.map((feat, i) => (
-                    <span key={i} className="text-[11px] text-slate-400 bg-[#0a0a0a] px-2.5 py-1 rounded-md border border-slate-800">
-                      • {feat}
+                <p className="mt-2 font-tech text-[10px] uppercase tracking-[0.08em] text-[#B8ED55]">
+                  {service.tagline}
+                </p>
+
+                <p className="mt-5 max-w-[480px] text-[13px] leading-7 text-[#9CA59E]">
+                  {service.description}
+                </p>
+
+                {/* Feature tags */}
+                <div className="mt-auto flex flex-wrap gap-2 pt-7">
+                  {service.features.map((feature) => (
+                    <span
+                      key={feature}
+                      className="border border-[#394339] px-2.5 py-1.5 font-tech text-[10px] text-[#B8C2B5]"
+                    >
+                      {feature}
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </motion.button>
             );
           })}
         </div>
 
-        {/* Interactive Brief Launcher */}
+        {/* Interactive project inquiry */}
         <motion.div
-          layout
-          className="bg-[#121212] p-8 rounded-2xl border border-slate-800 hover:border-blue-500/40 transition-all duration-300 relative overflow-hidden shadow-xl"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-10 border border-[#3A4537] bg-[#151816]"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center relative z-10">
+          <div className="grid lg:grid-cols-[minmax(0,1fr)_260px]">
+            {/* Brief details */}
+            <div className="p-6 sm:p-9 lg:p-11">
+              <div className="mb-7 flex items-center gap-3">
+                <span className="h-2 w-2 bg-[#B8ED55]" />
 
-            <div className="lg:col-span-2">
-              <span className="text-xs font-mono text-blue-400 uppercase tracking-widest bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
-                Direct WhatsApp Brief
-              </span>
-              
-              <h3 className="text-2xl font-bold mt-3 text-white">
-                Discuss <span className="text-blue-400">{selectedService.title}</span> Scope
+                <span className="font-tech text-[10px] uppercase tracking-[0.13em] text-[#B8ED55]">
+                  PROJECT INQUIRY
+                </span>
+              </div>
+
+              <h3 className="font-tech text-[clamp(1.4rem,2.8vw,2.3rem)] font-medium leading-[1.3] tracking-[-0.04em]">
+                Let's discuss your
+                <br />
+                <span className="text-[#B8ED55]">
+                  {selectedService.title}
+                </span>
               </h3>
-              
-              <p className="text-slate-400 text-sm mt-2 leading-relaxed">
-                Select an estimated scope level below to launch a direct WhatsApp project inquiry with pre-filled details.
+
+              <p className="mt-4 max-w-[580px] text-[13px] leading-7 text-[#9CA59E]">
+                Choose an estimated scope. Your selected
+                service and scope will be included in the
+                WhatsApp inquiry automatically.
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-3 items-center">
-                <span className="text-xs font-mono text-slate-400 mr-2">Project Scope:</span>
-                {['MVP / Basic Scope', 'Full-Scale Web App', 'Custom / Enterprise'].map((s) => (
-                  <button
-                    key={s}
-                    onClick={() => setScope(s)}
-                    className={`text-xs px-4 py-2 rounded-full font-mono transition-all duration-200 ${
-                      scope === s
-                        ? 'bg-blue-600 text-white shadow-[0_0_12px_rgba(59,130,246,0.4)] font-bold'
-                        : 'bg-[#0a0a0a] text-slate-400 hover:text-white border border-slate-800 hover:border-slate-700'
-                    }`}
-                  >
-                    {s}
-                  </button>
-                ))}
+              {/* Scope selector */}
+              <div className="mt-8">
+                <p className="mb-4 font-tech text-[10px] uppercase tracking-[0.12em] text-[#9CA59E]">
+                  ESTIMATED PROJECT SCOPE
+                </p>
+
+                <div className="flex flex-wrap gap-3">
+                  {scopeOptions.map((option) => {
+                    const isActive = scope === option;
+
+                    return (
+                      <button
+                        key={option}
+                        type="button"
+                        onClick={() => setScope(option)}
+                        aria-pressed={isActive}
+                        className={`
+                          cursor-pointer border px-4 py-3
+                          font-tech text-[10px]
+                          transition-all duration-200
+                          ${
+                            isActive
+                              ? "border-[#B8ED55] bg-[#B8ED55] font-semibold text-[#0B0D0C]"
+                              : "border-[#3A453C] text-[#ADB8A8] hover:border-[#B8ED55] hover:text-[#F2F3EE]"
+                          }
+                        `}
+                      >
+                        {option}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
-            <div className="flex justify-center lg:justify-end items-center">
+            {/* Contact action */}
+            <div className="flex flex-col justify-between gap-8 border-t border-[#3A4537] p-6 sm:p-9 lg:border-l lg:border-t-0">
+              <div>
+                <p className="font-tech text-[10px] uppercase tracking-[0.13em] text-[#849184]">
+                  DIRECT CONTACT
+                </p>
+
+                <p className="mt-3 text-[14px] leading-7 text-[#D0D8CB]">
+                  Have a project in mind? Share the basics
+                  and we can discuss the next steps.
+                </p>
+              </div>
+
               <button
+                type="button"
                 onClick={handleWhatsAppOrder}
-                title="Chat on WhatsApp"
-                className="relative group bg-[#25D366] hover:bg-[#20bd5a] text-black p-5 rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(37,211,102,0.3)] hover:scale-105 active:scale-95 flex items-center justify-center"
+                className="group flex cursor-pointer items-center justify-between gap-3 bg-[#B8ED55] px-5 py-4 font-tech text-[11px] font-semibold text-[#0B0D0C] transition-colors duration-300 hover:bg-[#D4FF82]"
               >
-                <FaWhatsapp className="text-3xl text-black" />
-                <span className="absolute -inset-1 rounded-full bg-[#25D366] opacity-20 group-hover:opacity-50 blur animate-pulse -z-10"></span>
+                <span className="flex items-center gap-3">
+                  <FaWhatsapp
+                    aria-hidden="true"
+                    className="text-xl"
+                  />
+                  DISCUSS PROJECT
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="text-lg transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                >
+                  ↗
+                </span>
               </button>
             </div>
-
           </div>
         </motion.div>
 
+        {/* Bottom label */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+          <span className="font-tech text-[10px] uppercase tracking-[0.12em] text-[#718075]">
+            CUSTOM WEB DEVELOPMENT / BUSINESS SOLUTIONS
+          </span>
+
+          <a
+            href="#contact"
+            className="font-tech text-[11px] text-[#B8ED55] transition-colors hover:text-[#D4FF82]"
+          >
+            OTHER INQUIRY ↗
+          </a>
+        </div>
       </div>
     </section>
   );
