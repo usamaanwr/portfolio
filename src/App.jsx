@@ -1,25 +1,29 @@
-import { useState } from 'react'
-import './App.css'
-import Navbar from './components/Navbar'
-import {  BrowserRouter, Route, Routes } from 'react-router-dom'
-import Home from './pages/Home'
-import About from './components/About'
 
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
+import MainLayout from "../src/layout/MainLayout";
 
-function App() {
- 
+import Home from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import WorkPage from "./pages/WorkPage";
+import ServicesPage from "./pages/ServicesPage"
+import ContactPage from "./pages/ContactPage";
+import MyWorkDetail from "./components/MyWork/MyWorkDetails";
+import "./App.css";
+
+export default function App() {
   return (
-    
     <BrowserRouter>
-    <Navbar /> 
-    <Routes>
-      <Route path='/' element={<Home />}/>
-    </Routes>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/work" element={<WorkPage />} />
+          <Route path="/work/:slug" element={<MyWorkDetail />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+        </Route>
+      </Routes>
     </BrowserRouter>
-
-   
-  )
+  );
 }
-
-export default App
