@@ -32,21 +32,15 @@ export default function MyWork() {
     : "all";
 
   /**
-   * All Work displays every project.
-   * Other categories match project.tags.
+   * Each project belongs to one primary category.
+   * "all" displays the entire portfolio.
    */
-
-/**
- * Each project belongs to one primary category.
- * "all" displays the entire portfolio.
- */
-const filteredProjects =
-  selectedCategory === "all"
-    ? myWorkData
-    : myWorkData.filter(
-        (project) => project.type === selectedCategory
-      );
-
+  const filteredProjects =
+    selectedCategory === "all"
+      ? myWorkData
+      : myWorkData.filter(
+          (project) => project.type === selectedCategory
+        );
 
   // Change category and keep the URL synchronized.
   const handleCategoryChange = (value) => {
@@ -56,8 +50,10 @@ const filteredProjects =
   };
 
   return (
-    <section className="relative min-h-screen border-t border-[#2D342F] bg-[#0B0D0C] px-5 py-16 text-[#F2F3EE] sm:px-8 sm:py-20 lg:px-12 lg:py-28">
-      <div className="mx-auto max-w-7xl">
+    <section className="relative min-h-screen border-t border-[#2D342F] bg-[#0B0D0C] py-16 text-[#F2F3EE] sm:py-20 lg:py-28">
+
+      {/* Shared width matching Navbar and Footer */}
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
 
         {/* SECTION IDENTIFIER */}
         <div className="mb-12 flex items-center gap-3">
