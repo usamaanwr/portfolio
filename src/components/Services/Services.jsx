@@ -129,8 +129,8 @@ export default function Services() {
 
   return (
     <main className="min-h-screen bg-[#0B0D0C] text-[#F2F3EE]">
-      <section className="px-5 pb-20 pt-16 sm:px-8 lg:px-12 lg:pb-28 lg:pt-24">
-        <div className="mx-auto max-w-7xl">
+      <section className="pb-20 pt-16 lg:pb-28 lg:pt-24">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
 
           {/* =====================================
               PAGE INTRODUCTION
