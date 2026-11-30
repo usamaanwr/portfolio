@@ -42,10 +42,11 @@ const Education = () => {
   return (
     <section
       id="education"
-      className="relative border-t border-[#2D342F] bg-[#0B0D0C] px-6 py-20 text-[#F2F3EE] sm:px-10 lg:px-16 lg:py-28"
+      className="relative border-t border-[#2D342F] bg-[#0B0D0C] py-20 text-[#F2F3EE] lg:py-28"
     >
-      <div className="mx-auto max-w-7xl">
-        
+      {/* Shared width and horizontal alignment */}
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+
         {/* Section label */}
         <div className="mb-12 flex items-center gap-3">
           <span className="font-tech text-xs text-[#B8ED55]">
