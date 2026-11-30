@@ -1,6 +1,6 @@
 
-import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 import {
   SiJavascript,
@@ -19,42 +19,24 @@ import {
   SiPostman,
 } from "react-icons/si";
 
+/**
+ * SKILLS DATA
+ *
+ * Skills are grouped into three categories.
+ * Each skill has a name, icon and brand color.
+ */
 const skillCategories = [
   {
     number: "01",
     title: "Frontend Development",
     description: "Interfaces, components and responsive layouts.",
     skills: [
-      {
-        name: "JavaScript",
-        icon: SiJavascript,
-        color: "#F7DF1E",
-      },
-      {
-        name: "TypeScript",
-        icon: SiTypescript,
-        color: "#3178C6",
-      },
-      {
-        name: "React.js",
-        icon: SiReact,
-        color: "#61DAFB",
-      },
-      {
-        name: "Next.js",
-        icon: SiNextdotjs,
-        color: "#F2F3EE",
-      },
-      {
-        name: "Tailwind CSS",
-        icon: SiTailwindcss,
-        color: "#06B6D4",
-      },
-      {
-        name: "HTML5",
-        icon: SiHtml5,
-        color: "#E34F26",
-      },
+      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+      { name: "React.js", icon: SiReact, color: "#61DAFB" },
+      { name: "Next.js", icon: SiNextdotjs, color: "var(--text-primary)" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+      { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
     ],
   },
   {
@@ -62,31 +44,11 @@ const skillCategories = [
     title: "Backend & Databases",
     description: "APIs, authentication and data management.",
     skills: [
-      {
-        name: "Node.js",
-        icon: SiNodedotjs,
-        color: "#5FA04E",
-      },
-      {
-        name: "Express.js",
-        icon: SiExpress,
-        color: "#F2F3EE",
-      },
-      {
-        name: "MongoDB",
-        icon: SiMongodb,
-        color: "#47A248",
-      },
-      {
-        name: "PostgreSQL",
-        icon: SiPostgresql,
-        color: "#78A7D4",
-      },
-      {
-        name: "Prisma ORM",
-        icon: SiPrisma,
-        color: "#B7C5CF",
-      },
+      { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
+      { name: "Express.js", icon: SiExpress, color: "var(--text-primary)" },
+      { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+      { name: "PostgreSQL", icon: SiPostgresql, color: "#78A7D4" },
+      { name: "Prisma ORM", icon: SiPrisma, color: "#B7C5CF" },
     ],
   },
   {
@@ -94,47 +56,44 @@ const skillCategories = [
     title: "Development Tools",
     description: "Version control, testing and development.",
     skills: [
-      {
-        name: "Git",
-        icon: SiGit,
-        color: "#F05032",
-      },
-      {
-        name: "GitHub",
-        icon: SiGithub,
-        color: "#F2F3EE",
-      },
-      {
-        name: "Postman",
-        icon: SiPostman,
-        color: "#FF6C37",
-      },
+      { name: "Git", icon: SiGit, color: "#F05032" },
+      { name: "GitHub", icon: SiGithub, color: "var(--text-primary)" },
+      { name: "Postman", icon: SiPostman, color: "#FF6C37" },
     ],
   },
 ];
 
-const Skills = () => {
+/**
+ * SKILLS COMPONENT
+ *
+ * Uses the exact same outer content width as:
+ * Navbar, Hero, Approach, WorkProcess and Footer.
+ *
+ * Colors come from App.css variables.
+ */
+export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative overflow-hidden border-t border-[#2D342F] bg-[#0B0D0C] px-6 py-20 text-[#F2F3EE] sm:px-10 lg:px-16 lg:py-28"
+      className="relative overflow-hidden border-t border-[var(--border-primary)] bg-[var(--bg-primary)] py-20 text-[var(--text-primary)] lg:py-28"
     >
-      <div className="mx-auto max-w-7xl">
+      {/* SHARED CONTENT CONTAINER */}
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
 
-        {/* Section label */}
+        {/* SECTION LABEL */}
         <div className="mb-12 flex items-center gap-3">
-          <span className="font-tech text-xs text-[#B8ED55]">
+          <span className="font-tech text-xs text-[var(--accent-primary)]">
             // 04
           </span>
 
-          <span className="font-tech text-[11px] uppercase tracking-[0.15em] text-[#9CA59E]">
+          <span className="font-tech text-[11px] uppercase tracking-[0.15em] text-[var(--text-secondary)]">
             TECHNICAL EXPERTISE
           </span>
 
-          <span className="ml-3 h-px w-14 bg-[#2D342F]" />
+          <span className="ml-3 h-px w-14 bg-[var(--border-primary)]" />
         </div>
 
-        {/* Heading */}
+        {/* SECTION HEADING */}
         <div className="mb-14 grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -145,20 +104,20 @@ const Skills = () => {
           >
             Tools of
             <br />
-            <span className="text-[#B8ED55]">
+            <span className="text-[var(--accent-primary)]">
               my trade.
             </span>
           </motion.h2>
 
-          <p className="max-w-[520px] self-end text-[15px] leading-8 text-[#9CA59E]">
+          <p className="max-w-[520px] self-end text-[15px] leading-8 text-[var(--text-secondary)]">
             Technologies and tools I use to develop responsive
             interfaces, backend APIs, and database-driven
             applications.
           </p>
         </div>
 
-        {/* Skill categories */}
-        <div className="border-t border-[#2D342F]">
+        {/* SKILL CATEGORIES */}
+        <div className="border-t border-[var(--border-primary)]">
           {skillCategories.map((category, categoryIndex) => (
             <motion.div
               key={category.number}
@@ -169,28 +128,29 @@ const Skills = () => {
                 duration: 0.55,
                 delay: categoryIndex * 0.08,
               }}
-              className="grid gap-7 border-b border-[#2D342F] py-9 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16"
+              className="grid gap-7 border-b border-[var(--border-primary)] py-9 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16"
             >
-              {/* Category information */}
+
+              {/* CATEGORY INFORMATION */}
               <div>
                 <div className="mb-4 flex items-center gap-3">
-                  <span className="font-tech text-[12px] text-[#B8ED55]">
+                  <span className="font-tech text-[12px] text-[var(--accent-primary)]">
                     / {category.number}
                   </span>
 
-                  <span className="h-px w-9 bg-[#2D342F]" />
+                  <span className="h-px w-9 bg-[var(--border-primary)]" />
                 </div>
 
-                <h3 className="font-tech text-[19px] font-medium tracking-[-0.035em] text-[#F2F3EE]">
+                <h3 className="font-tech text-[19px] font-medium tracking-[-0.035em] text-[var(--text-primary)]">
                   {category.title}
                 </h3>
 
-                <p className="mt-3 max-w-xs text-[13px] leading-6 text-[#9CA59E]">
+                <p className="mt-3 max-w-xs text-[13px] leading-6 text-[var(--text-secondary)]">
                   {category.description}
                 </p>
               </div>
 
-              {/* Technology grid */}
+              {/* TECHNOLOGY GRID */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {category.skills.map((skill) => {
                   const Icon = skill.icon;
@@ -198,7 +158,7 @@ const Skills = () => {
                   return (
                     <div
                       key={skill.name}
-                      className="group flex min-h-[94px] flex-col items-start justify-center gap-3 border border-[#2D342F] bg-[#151816]/50 px-4 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B8ED55]/60 hover:bg-[#1C211B]"
+                      className="group flex min-h-[94px] flex-col items-start justify-center gap-3 border border-[var(--border-primary)] bg-[var(--bg-surface)] px-4 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent-primary)]"
                     >
                       <Icon
                         size={23}
@@ -207,7 +167,7 @@ const Skills = () => {
                         className="transition-transform duration-300 group-hover:scale-110"
                       />
 
-                      <span className="text-[12px] font-medium text-[#D8DDD5] transition-colors group-hover:text-[#F2F3EE]">
+                      <span className="text-[12px] font-medium text-[var(--text-primary)]">
                         {skill.name}
                       </span>
                     </div>
@@ -218,17 +178,17 @@ const Skills = () => {
           ))}
         </div>
 
-        {/* Bottom statement */}
+        {/* BOTTOM STATEMENT */}
         <div className="mt-9 flex flex-wrap items-center justify-between gap-5">
-          <p className="max-w-[620px] text-[13px] leading-7 text-[#9CA59E]">
+          <p className="max-w-[620px] text-[13px] leading-7 text-[var(--text-secondary)]">
             I work across frontend and backend development,
             connecting interfaces, APIs, authentication,
             and databases to build complete web applications.
           </p>
 
-          <a
-            href="#projects"
-            className="group inline-flex items-center gap-2 font-tech text-[11px] font-medium uppercase tracking-[0.08em] text-[#B8ED55] transition-colors hover:text-[#D4FF82]"
+          <Link
+            to="/work"
+            className="group inline-flex items-center gap-2 font-tech text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--accent-primary)] transition-opacity hover:opacity-75"
           >
             VIEW MY PROJECTS
 
@@ -238,11 +198,10 @@ const Skills = () => {
             >
               ↗
             </span>
-          </a>
+          </Link>
         </div>
+
       </div>
     </section>
   );
-};
-
-export default Skills;
+}
