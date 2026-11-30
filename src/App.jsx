@@ -8,7 +8,7 @@ import AboutPage from "./pages/AboutPage";
 import WorkPage from "./pages/WorkPage";
 import ServicesPage from "./pages/ServicesPage"
 import ContactPage from "./pages/ContactPage";
-import MyWorkDetail from "./components/MyWork/MyWorkDetails";
+import MyWorkDetail from "./pages/MyWorkDetail";
 import "./App.css";
 
 export default function App() {
