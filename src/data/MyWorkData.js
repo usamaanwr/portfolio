@@ -268,7 +268,7 @@ const myWorkData = [
     category: "Full-Stack Application",
     status: "Live",
 
-    image: "",
+    image: "https://res.cloudinary.com/dt8ypxkgu/image/upload/v1796061728/lawfto0aisw9ccagkcsz.png",
 
     description:
       "A full-stack authentication system with JWT-based sessions, protected routes and user profile management.",
